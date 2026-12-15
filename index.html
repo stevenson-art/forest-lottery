@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- 要求 Google 等支援此規則的搜尋引擎不要收錄 -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+
+  <title>森林摸彩箱</title>
+
+  <style>
+    :root {
+      --green: #426a50;
+      --dark: #30483a;
+      --light: #edf5df;
+      --cream: #fffdf5;
+      --brown: #8a684d;
+      --orange: #d28b55;
+      --red: #b44747;
+      --border: #dbe7d0;
+      --shadow: 0 8px 24px rgba(55, 80, 54, .10);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--dark);
+      font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
+      background:
+        radial-gradient(circle at 8% 10%, #f8f9df 0 6%, transparent 7%),
+        radial-gradient(circle at 92% 15%, #e4efd6 0 8%, transparent 9%),
+        linear-gradient(180deg, #e6f1dd, #f9f6e8);
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      padding: 22px 12px 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.7rem, 5vw, 2.7rem);
+      color: var(--green);
+    }
+
+    h2 {
+      margin-top: 0;
+      color: var(--green);
+    }
+
+    .subtitle {
+      color: #6d8069;
+      margin: 8px 0;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 0 14px 40px;
+    }
+
+    .card {
+      background: rgba(255, 253, 245, .96);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin: 14px 0;
+    }
+
+    .login-card {
+      max-width: 480px;
+      margin: 35px auto;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .row > .field {
+      flex: 1 1 180px;
+    }
+
+    .field {
+      margin: 10px 0;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    input,
+    select,
+    textarea,
+    button {
+      font: inherit;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #cbdcc3;
+      border-radius: 12px;
+      color: var(--dark);
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    button {
+      border: 0;
+      border-radius: 13px;
+      padding: 11px 17px;
+      font-weight: 700;
+      cursor: pointer;
+      color: white;
+      background: var(--green);
+    }
+
+    button:hover {
+      filter: brightness(1.07);
+    }
+
+    button:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    .secondary {
+      color: var(--green);
+      background: #e6f0dc;
+    }
+
+    .danger {
+      background: #aa5b50;
+    }
+
+    .muted {
+      color: #758572;
+      font-size: .92rem;
+    }
+
+    .notice {
+      background: #f4f8e8;
+      border-left: 5px solid #91b67b;
+      padding: 12px;
+      border-radius: 8px;
+      line-height: 1.6;
+    }
+
+    .status {
+      min-height: 24px;
+      margin: 8px 0;
+      color: #566d50;
+      font-size: .94rem;
+    }
+
+    .status.error {
+      color: var(--red);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    nav button {
+      background: #dcebd2;
+      color: var(--dark);
+    }
+
+    nav button.active {
+      background: var(--green);
+      color: white;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .box-art {
+      width: min(280px, 80%);
+      margin: 24px auto;
+      padding: 22px 10px;
+      background: linear-gradient(#c99565, #a96f45);
+      border: 8px solid #835536;
+      border-radius: 30px 30px 45px 45px;
+      box-shadow: inset 0 5px 10px rgba(255,255,255,.3), var(--shadow);
+      font-size: 4.2rem;
+    }
+
+    .box-art.shake {
+      animation: shake .35s infinite alternate;
+    }
+
+    @keyframes shake {
+      from { transform: rotate(-4deg); }
+      to { transform: rotate(4deg); }
+    }
+
+    .draw-button {
+      font-size: 1.2rem;
+      padding: 14px 35px;
+      background: var(--orange);
+    }
+
+    .result {
+      min-height: 40px;
+      margin-top: 18px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .ticket {
+      background: #fffefa;
+      border: 2px dashed #b9d0a6;
+      border-radius: 16px;
+      padding: 15px;
+      overflow-wrap: anywhere;
+    }
+
+    .ticket.used {
+      opacity: .7;
+      background: #f1f1e9;
+    }
+
+    .ticket h3 {
+      margin: 8px 0;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .ticket p {
+      margin: 7px 0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 99px;
+      font-size: .8rem;
+      background: #e6f1dc;
+      color: #456342;
+    }
+
+    .badge.puzzle {
+      background: #fff0ce;
+      color: #815b25;
+    }
+
+    .ticket-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .ticket-controls select {
+      width: auto;
+      flex: 1 1 150px;
+    }
+
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .check-label input {
+      width: auto;
+      transform: scale(1.25);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 10px;
+      border-bottom: 1px solid #e1ead9;
+      vertical-align: top;
+    }
+
+    th {
+      color: #52704e;
+      background: #f3f8ec;
+    }
+
+    .bar {
+      height: 9px;
+      min-width: 2px;
+      max-width: 150px;
+      border-radius: 9px;
+      background: #91bd7e;
+      margin-top: 5px;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding-top: 15px;
+      }
+
+      .card {
+        padding: 15px;
+      }
+
+      nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      nav button {
+        padding: 11px 7px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .box-art.shake {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>🌳 森林摸彩箱 🌳</h1>
+    <p class="subtitle">讓每一張彩券，都帶來一點小驚喜！</p>
+  </header>
+
+  <main>
+    <section id="loginSection" class="card login-card">
+      <h2>🔐 老師登入</h2>
+
+      <p class="muted">
+        請輸入老師設定的管理密碼。此版本只供知道密碼的人操作，
+        不提供學生個別權限。
+      </p>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="password">管理密碼</label>
+          <input
+            id="password"
+            type="password"
+            autocomplete="current-password"
+            minlength="12"
+            required
+          >
+        </div>
+
+        <button type="submit">進入森林</button>
+      </form>
+
+      <p id="loginStatus" class="status" role="status"></p>
+    </section>
+
+    <div id="app" class="hidden">
+      <div class="toolbar">
+        <div>
+          <strong>🍃 老師管理模式</strong>
+          <div id="syncStatus" class="status" role="status">
+            尚未同步
+          </div>
+        </div>
+
+        <div class="row">
+          <button id="refreshButton" class="secondary" type="button">
+            🔄 立即更新
+          </button>
+
+          <button id="logoutButton" class="danger" type="button">
+            登出
+          </button>
+        </div>
+      </div>
+
+      <nav aria-label="主要功能">
+        <button type="button" data-page="drawPage" class="active">
+          🎁 森林摸彩箱
+        </button>
+
+        <button type="button" data-page="recordsPage">
+          🎫 學生券夾
+        </button>
+
+        <button type="button" data-page="managePage">
+          📦 投入彩券
+        </button>
+
+        <button type="button" data-page="probabilityPage">
+          📊 即時機率
+        </button>
+      </nav>
+
+      <!-- 第一頁：抽獎 -->
+      <section id="drawPage" class="page active">
+        <div class="card center">
+          <h2>🎁 來抽一張幸運券吧！</h2>
+
+          <p id="totalDisplay">箱內目前有 0 張彩券</p>
+
+          <div class="field" style="max-width: 250px; margin: auto;">
+            <label for="drawStudent">選擇學生</label>
+            <select id="drawStudent"></select>
+          </div>
+
+          <div id="boxArt" class="box-art" aria-hidden="true">
+            🎟️
+          </div>
+
+          <button id="drawButton" class="draw-button" type="button">
+            ✨ 開始抽獎
+          </button>
+
+          <div id="drawResult" class="result" aria-live="polite"></div>
+
+          <p class="muted">
+            抽出的券會從箱中減少，並記錄在學生券夾。
+          </p>
+        </div>
+      </section>
+
+      <!-- 第二頁：學生券夾 -->
+      <section id="recordsPage" class="page">
+        <div class="card">
+          <h2>🎫 學生券夾</h2>
+
+          <div class="row">
+            <div class="field">
+              <label for="recordStudent">選擇學生</label>
+              <select id="recordStudent"></select>
+            </div>
+
+            <div class="field">
+              <label for="recordFilter">顯示狀態</label>
+              <select id="recordFilter">
+                <option value="all">全部彩券</option>
+                <option value="unused">尚未使用</option>
+                <option value="used">已使用</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="notice">
+            解謎券需要先選擇「答對」，才能勾選已使用。
+            題目沒有自動判分，也沒有到期日。
+          </div>
+
+          <p id="recordCount" class="muted"></p>
+          <div id="recordsList" class="grid"></div>
+        </div>
+      </section>
+
+      <!-- 第三頁：獎品管理 -->
+      <section id="managePage" class="page">
+        <div class="card">
+          <h2>📦 投入已有彩券</h2>
+
+          <div class="row">
+            <div class="field">
+              <label for="prizeCategory">獎品類別</label>
+              <select id="prizeCategory"></select>
+            </div>
+
+            <div class="field">
+              <label for="prizeSearch">搜尋獎品</label>
+              <input
+                id="prizeSearch"
+                type="search"
+                placeholder="例如：八折、免睡、平方公尺"
+              >
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="prizeSelect">選擇獎品</label>
+            <select id="prizeSelect"></select>
+          </div>
+
+          <form id="addExistingForm">
+            <div class="row">
+              <div class="field">
+                <label for="existingQuantity">投入數量</label>
+                <input
+                  id="existingQuantity"
+                  type="number"
+                  min="1"
+                  max="10000"
+                  value="10"
+                  required
+                >
+              </div>
+
+              <button type="submit">🎟️ 投入摸彩箱</button>
+            </div>
+          </form>
+
+          <p class="muted">
+            每次最多投入 10,000 張；投入後會加入原有庫存。
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>🌱 新增自訂獎品並投入</h2>
+
+          <form id="addNewForm">
+            <div class="field">
+              <label for="newName">獎品完整內容</label>
+              <textarea
+                id="newName"
+                maxlength="500"
+                placeholder="例如：森林小幫手，可指定一位同學一起參加活動"
+                required
+              ></textarea>
+            </div>
+
+            <div class="row">
+              <div class="field">
+                <label for="newCategory">獎品類別</label>
+                <input
+                  id="newCategory"
+                  maxlength="100"
+                  value="老師自訂獎品"
+                  required
+                >
+              </div>
+
+              <div class="field">
+                <label for="newType">彩券類型</label>
+                <select id="newType">
+                  <option value="normal">一般券</option>
+                  <option value="puzzle">解謎券</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="newQuantity">投入數量</label>
+                <input
+                  id="newQuantity"
+                  type="number"
+                  min="1"
+                  max="10000"
+                  value="10"
+                  required
+                >
+              </div>
+            </div>
+
+            <button type="submit">🌼 新增並投入</button>
+          </form>
+
+          <p class="muted">
+            本版本不提供刪除庫存或修改既有獎品文字的按鈕；
+            請投入前先確認內容與數量。
+          </p>
+        </div>
+      </section>
+
+      <!-- 第四頁：機率 -->
+      <section id="probabilityPage" class="page">
+        <div class="card">
+          <h2>📊 摸彩機率看板</h2>
+
+          <p id="probabilityTotal"></p>
+
+          <div class="row">
+            <div class="field">
+              <label for="probabilityFilter">顯示方式</label>
+              <select id="probabilityFilter">
+                <option value="stock">只顯示有庫存的獎品</option>
+                <option value="all">顯示所有獎品</option>
+              </select>
+            </div>
+          </div>
+
+          <h3>📚 類別統計</h3>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>類別</th>
+                  <th>剩餘張數</th>
+                  <th>抽中機率</th>
+                </tr>
+              </thead>
+              <tbody id="categoryStats"></tbody>
+            </table>
+          </div>
+
+          <h3>🎟️ 各獎品統計</h3>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>獎品</th>
+                  <th>剩餘張數</th>
+                  <th>抽中機率</th>
+                </tr>
+              </thead>
+              <tbody id="prizeStats"></tbody>
+            </table>
+          </div>
+
+          <p class="muted">
+            機率＝該獎品剩餘張數 ÷ 箱內剩餘總張數。
+            因四捨五入，各項顯示機率加總可能不恰好等於 100%。
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    /*
+     * 部署 GAS 後，請把下面文字替換為 /exec 結尾的網址。
+     * 此網址會公開在網頁程式碼中，不是密碼。
+     */
+    const GAS_URL = '請貼上你的 GAS 網頁應用程式網址';
+
+    const SESSION_KEY = 'forest_lottery_teacher_token';
+    const POLL_MS = 30000;
+
+    let token = sessionStorage.getItem(SESSION_KEY) || '';
+    let appState = { prizes: [], records: [] };
+    let busy = false;
+    let polling = false;
+
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(value) {
+      return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function newRequestId() {
+      if (crypto.randomUUID) {
+        return crypto.randomUUID().replace(/-/g, '');
+      }
+
+      const bytes = new Uint8Array(16);
+      crypto.getRandomValues(bytes);
+
+      return Array.from(bytes, function (byte) {
+        return byte.toString(16).padStart(2, '0');
+      }).join('');
+    }
+
+    function taipeiTime(value) {
+      if (!value) return '—';
+
+      const date = new Date(value);
+
+      if (Number.isNaN(date.getTime())) return '—';
+
+      return new Intl.DateTimeFormat('zh-TW', {
+        timeZone: 'Asia/Taipei',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      }).format(date);
+    }
+
+    function setLoginStatus(message, isError) {
+      const el = $('loginStatus');
+      el.textContent = message;
+      el.classList.toggle('error', Boolean(isError));
+    }
+
+    function setSyncStatus(message, isError) {
+      const el = $('syncStatus');
+      el.textContent = message;
+      el.classList.toggle('error', Boolean(isError));
+    }
+
+    function showLogin() {
+      $('loginSection').classList.remove('hidden');
+      $('app').classList.add('hidden');
+    }
+
+    function showApp() {
+      $('loginSection').classList.add('hidden');
+      $('app').classList.remove('hidden');
+    }
+
+    function clearSession() {
+      token = '';
+      sessionStorage.removeItem(SESSION_KEY);
+      showLogin();
+    }
+
+    async function api(action, data = {}) {
+      if (
+        !GAS_URL.startsWith('https://script.google.com/') ||
+        !GAS_URL.includes('/exec')
+      ) {
+        throw new Error('請先在 index.html 設定正確的 GAS /exec 網址。');
+      }
+
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 30000);
+
+      try {
+        const response = await fetch(GAS_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'text/plain;charset=UTF-8'
+          },
+          body: JSON.stringify({
+            action,
+            token,
+            ...data
+          }),
+          redirect: 'follow',
+          signal: controller.signal
+        });
+
+        if (!response.ok) {
+          throw new Error('伺服器回應失敗：HTTP ' + response.status);
+        }
+
+        const result = await response.json();
+
+        if (!result.ok) {
+          throw new Error(result.error || '操作失敗。');
+        }
+
+        return result;
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+
+    function handleError(error, context) {
+      const message = error && error.message
+        ? error.message
+        : '未知錯誤';
+
+      if (message.includes('登入已失效')) {
+        clearSession();
+        setLoginStatus('登入已失效，請重新登入。', true);
+        return;
+      }
+
+      if (context === 'login') {
+        setLoginStatus(message, true);
+      } else {
+        setSyncStatus(message, true);
+      }
+    }
+
+    function updateState(state) {
+      appState = state;
+      renderAll();
+
+      setSyncStatus(
+        '上次同步：' + taipeiTime(state.serverTime),
+        false
+      );
+    }
+
+    async function refreshState() {
+      if (!token || polling || busy) return;
+
+      polling = true;
+
+      try {
+        const result = await api('state');
+        updateState(result.state);
+      } catch (error) {
+        handleError(error, 'sync');
+      } finally {
+        polling = false;
+      }
+    }
+
+    async function mutate(action, data) {
+      if (busy) {
+        throw new Error('上一個操作尚未完成，請稍候。');
+      }
+
+      busy = true;
+      setSyncStatus('處理中，請稍候……', false);
+
+      const requestId = newRequestId();
+
+      try {
+        const result = await api(action, {
+          ...data,
+          requestId
+        });
+
+        updateState(result.state);
+        return result;
+
+      } catch (error) {
+        /*
+         * 連線逾時不代表後端一定沒有寫入。
+         * 不自動重送，避免老師誤以為操作未成功。
+         */
+        const message =
+          '操作結果尚無法確認：' +
+          (error.message || '連線中斷') +
+          '。請按「立即更新」並檢查券夾或庫存後，再決定是否重試。';
+
+        if (
+          error.message &&
+          error.message.includes('登入已失效')
+        ) {
+          handleError(error, 'sync');
+        } else {
+          setSyncStatus(message, true);
+        }
+
+        throw new Error(message);
+
+      } finally {
+        busy = false;
+      }
+    }
+
+    function initStudents() {
+      const options = Array.from({ length: 30 }, (_, index) => {
+        const number = index + 1;
+        const label = String(number).padStart(2, '0');
+
+        return `<option value="${number}">${label} 號</option>`;
+      }).join('');
+
+      $('drawStudent').innerHTML = options;
+      $('recordStudent').innerHTML = options;
+    }
+
+    function totalTickets() {
+      return appState.prizes.reduce(
+        (sum, prize) => sum + Number(prize.quantity || 0),
+        0
+      );
+    }
+
+    function renderDraw() {
+      $('totalDisplay').textContent =
+        `箱內目前有 ${totalTickets()} 張彩券`;
+    }
+
+    function renderRecords() {
+      const student = Number($('recordStudent').value);
+      const filter = $('recordFilter').value;
+
+      let records = appState.records
+        .filter(record => record.student === student)
+        .slice()
+        .reverse();
+
+      if (filter === 'used') {
+        records = records.filter(record => record.used);
+      }
+
+      if (filter === 'unused') {
+        records = records.filter(record => !record.used);
+      }
+
+      $('recordCount').textContent =
+        `${String(student).padStart(2, '0')} 號：共 ${records.length} 筆`;
+
+      if (!records.length) {
+        $('recordsList').innerHTML =
+          '<p class="muted">這裡還沒有符合條件的彩券喔！</p>';
+        return;
+      }
+
+      $('recordsList').innerHTML = records.map(record => {
+        const answerControl = record.puzzle
+          ? `
+            <label for="answer-${escapeHtml(record.id)}">答題結果</label>
+            <select
+              id="answer-${escapeHtml(record.id)}"
+              data-action="answer"
+              data-id="${escapeHtml(record.id)}"
+              ${record.used ? 'disabled' : ''}
+            >
+              <option value="pending" ${record.answer === 'pending' ? 'selected' : ''}>
+                尚未核對
+              </option>
+              <option value="correct" ${record.answer === 'correct' ? 'selected' : ''}>
+                答對
+              </option>
+              <option value="wrong" ${record.answer === 'wrong' ? 'selected' : ''}>
+                答錯
+              </option>
+            </select>
+          `
+          : '';
+
+        const disabled =
+          record.puzzle &&
+          record.answer !== 'correct' &&
+          !record.used;
+
+        return `
+          <article class="ticket ${record.used ? 'used' : ''}">
+            <span class="badge ${record.puzzle ? 'puzzle' : ''}">
+              ${record.puzzle ? '🧩 解謎券' : '🎟️ 一般券'}
+            </span>
+
+            <h3>${escapeHtml(record.name)}</h3>
+
+            <p class="muted">
+              類別：${escapeHtml(record.category)}
+            </p>
+
+            <p class="muted">
+              抽中：${escapeHtml(taipeiTime(record.drawnAt))}
+            </p>
+
+            <p class="muted">
+              使用時間：${escapeHtml(taipeiTime(record.usedAt))}
+            </p>
+
+            <div class="ticket-controls">
+              ${answerControl}
+
+              <label class="check-label">
+                <input
+                  type="checkbox"
+                  data-action="use"
+                  data-id="${escapeHtml(record.id)}"
+                  ${record.used ? 'checked' : ''}
+                  ${disabled ? 'disabled' : ''}
+                >
+                已確認使用
+              </label>
+            </div>
+
+            ${
+              record.used && record.puzzle
+                ? '<p class="muted">要修改答題結果，請先取消使用標記。</p>'
+                : ''
+            }
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderPrizeControls() {
+      const categorySelect = $('prizeCategory');
+      const prizeSelect = $('prizeSelect');
+
+      const previousCategory = categorySelect.value || 'all';
+      const previousPrize = prizeSelect.value;
+      const search = $('prizeSearch').value.trim().toLowerCase();
+
+      const categories = [...new Set(
+        appState.prizes.map(prize => prize.category)
+      )];
+
+      categorySelect.innerHTML =
+        '<option value="all">全部類別</option>' +
+        categories.map(category => `
+          <option value="${escapeHtml(category)}">
+            ${escapeHtml(category)}
+          </option>
+        `).join('');
+
+      categorySelect.value =
+        categories.includes(previousCategory) || previousCategory === 'all'
+          ? previousCategory
+          : 'all';
+
+      const filtered = appState.prizes.filter(prize => {
+        const categoryMatches =
+          categorySelect.value === 'all' ||
+          prize.category === categorySelect.value;
+
+        const searchMatches =
+          prize.name.toLowerCase().includes(search);
+
+        return categoryMatches && searchMatches;
+      });
+
+      prizeSelect.innerHTML = filtered.length
+        ? filtered.map(prize => `
+            <option value="${escapeHtml(prize.id)}">
+              ${escapeHtml(prize.name)}（剩餘 ${prize.quantity} 張）
+            </option>
+          `).join('')
+        : '<option value="">找不到符合條件的獎品</option>';
+
+      if (filtered.some(prize => prize.id === previousPrize)) {
+        prizeSelect.value = previousPrize;
+      }
+    }
+
+    function percent(quantity, total) {
+      if (!total) return '—';
+
+      return ((quantity / total) * 100).toFixed(2) + '%';
+    }
+
+    function bar(quantity, total) {
+      const width = total
+        ? Math.max(0, Math.min(100, quantity / total * 100))
+        : 0;
+
+      return `<div class="bar" style="width:${width}%"></div>`;
+    }
+
+    function renderProbability() {
+      const total = totalTickets();
+
+      $('probabilityTotal').textContent = total
+        ? `箱內共有 ${total} 張彩券。`
+        : '摸彩箱目前是空的，尚無法計算機率。';
+
+      const categories = {};
+
+      appState.prizes.forEach(prize => {
+        categories[prize.category] =
+          (categories[prize.category] || 0) + prize.quantity;
+      });
+
+      const categoryRows = Object.entries(categories)
+        .filter(([, quantity]) => quantity > 0)
+        .sort((a, b) => b[1] - a[1]);
+
+      $('categoryStats').innerHTML = categoryRows.length
+        ? categoryRows.map(([category, quantity]) => `
+            <tr>
+              <td>${escapeHtml(category)}</td>
+              <td>${quantity}</td>
+              <td>${percent(quantity, total)}${bar(quantity, total)}</td>
+            </tr>
+          `).join('')
+        : '<tr><td colspan="3">目前沒有彩券。</td></tr>';
+
+      const showAll = $('probabilityFilter').value === 'all';
+
+      const prizes = appState.prizes
+        .filter(prize => showAll || prize.quantity > 0)
+        .slice()
+        .sort((a, b) => b.quantity - a.quantity);
+
+      $('prizeStats').innerHTML = prizes.length
+        ? prizes.map(prize => `
+            <tr>
+              <td>
+                ${escapeHtml(prize.name)}
+                <div class="muted">${escapeHtml(prize.category)}</div>
+              </td>
+              <td>${prize.quantity}</td>
+              <td>
+                ${percent(prize.quantity, total)}
+                ${bar(prize.quantity, total)}
+              </td>
+            </tr>
+          `).join('')
+        : '<tr><td colspan="3">目前沒有符合條件的獎品。</td></tr>';
+    }
+
+    function renderAll() {
+      renderDraw();
+      renderRecords();
+      renderPrizeControls();
+      renderProbability();
+    }
+
+    $('loginForm').addEventListener('submit', async event => {
+      event.preventDefault();
+
+      const password = $('password').value;
+
+      try {
+        setLoginStatus('登入中……', false);
+
+        const result = await api('login', { password });
+
+        token = result.token;
+        sessionStorage.setItem(SESSION_KEY, token);
+        $('password').value = '';
+
+        showApp();
+        await refreshState();
+
+      } catch (error) {
+        handleError(error, 'login');
+      }
+    });
+
+    $('logoutButton').addEventListener('click', async () => {
+      try {
+        if (token) {
+          await api('logout');
+        }
+      } catch (_) {
+        // 即使後端登出失敗，仍清除本裝置的登入狀態。
+      }
+
+      clearSession();
+      setLoginStatus('已登出。', false);
+    });
+
+    $('refreshButton').addEventListener('click', refreshState);
+
+    document.querySelectorAll('nav button').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('nav button')
+          .forEach(item => item.classList.remove('active'));
+
+        document.querySelectorAll('.page')
+          .forEach(page => page.classList.remove('active'));
+
+        button.classList.add('active');
+        $(button.dataset.page).classList.add('active');
+      });
+    });
+
+    $('drawButton').addEventListener('click', async () => {
+      if (busy) return;
+
+      const student = Number($('drawStudent').value);
+      const button = $('drawButton');
+      const box = $('boxArt');
+
+      button.disabled = true;
+      box.classList.add('shake');
+      $('drawResult').textContent = '摸彩箱轉動中……';
+
+      try {
+        const result = await mutate('draw', { student });
+
+        const record = result.state.records.find(
+          item => item.id === result.recordId
+        );
+
+        $('drawResult').textContent = record
+          ? `🎉 ${String(student).padStart(2, '0')} 號抽中了：\n${record.name}`
+          : '抽獎完成，請到學生券夾查看。';
+
+      } catch (error) {
+        $('drawResult').textContent = error.message;
+
+      } finally {
+        box.classList.remove('shake');
+        button.disabled = false;
+      }
+    });
+
+    $('recordStudent').addEventListener('change', renderRecords);
+    $('recordFilter').addEventListener('change', renderRecords);
+
+    $('recordsList').addEventListener('change', async event => {
+      const target = event.target;
+      const action = target.dataset.action;
+      const recordId = target.dataset.id;
+
+      if (!action || !recordId) return;
+
+      try {
+        if (action === 'answer') {
+          await mutate('answer', {
+            recordId,
+            answer: target.value
+          });
+        }
+
+        if (action === 'use') {
+          await mutate('use', {
+            recordId,
+            used: target.checked
+          });
+        }
+      } catch (_) {
+        renderRecords();
+      }
+    });
+
+    $('prizeCategory').addEventListener('change', renderPrizeControls);
+    $('prizeSearch').addEventListener('input', renderPrizeControls);
+    $('probabilityFilter').addEventListener('change', renderProbability);
+
+    $('addExistingForm').addEventListener('submit', async event => {
+      event.preventDefault();
+
+      const prizeId = $('prizeSelect').value;
+      const quantity = Number($('existingQuantity').value);
+
+      if (!prizeId) {
+        setSyncStatus('請先選擇獎品。', true);
+        return;
+      }
+
+      try {
+        await mutate('add', {
+          mode: 'existing',
+          prizeId,
+          quantity
+        });
+
+        setSyncStatus(`已投入 ${quantity} 張彩券。`, false);
+      } catch (_) {
+        // mutate 已顯示提示。
+      }
+    });
+
+    $('addNewForm').addEventListener('submit', async event => {
+      event.preventDefault();
+
+      const name = $('newName').value.trim();
+      const category = $('newCategory').value.trim();
+      const puzzle = $('newType').value === 'puzzle';
+      const quantity = Number($('newQuantity').value);
+
+      try {
+        await mutate('add', {
+          mode: 'new',
+          name,
+          category,
+          puzzle,
+          quantity
+        });
+
+        $('newName').value = '';
+
+        setSyncStatus(
+          `已新增獎品並投入 ${quantity} 張彩券。`,
+          false
+        );
+      } catch (_) {
+        // mutate 已顯示提示。
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && token) {
+        refreshState();
+      }
+    });
+
+    initStudents();
+
+    if (token) {
+      showApp();
+      refreshState();
+    } else {
+      showLogin();
+    }
+
+    setInterval(() => {
+      if (!document.hidden && token) {
+        refreshState();
+      }
+    }, POLL_MS);
+  </script>
+</body>
+</html>
